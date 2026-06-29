@@ -1,2 +1,13 @@
 "use strict";
-console.log('Happy developing ✨');
+Object.defineProperty(exports, "__esModule", { value: true });
+const OnlineMarketPlace_1 = require("./observer/OnlineMarketPlace");
+const User_1 = require("./observer/User");
+const Product_1 = require("./observer/Product");
+const Offer_1 = require("./observer/Offer");
+const marketPlace = new OnlineMarketPlace_1.OnlineMarketPlace();
+marketPlace.addUser(new User_1.User("Mostafa", true, true));
+marketPlace.addUser(new User_1.User("Ahmed", false, true));
+marketPlace.addUser(new User_1.User("Mohamed", true, false));
+marketPlace.addUser(new User_1.User("Hassan", false, false));
+marketPlace.addProduct(new Product_1.Product("iPhone 16", 100000));
+marketPlace.addOffer(new Offer_1.Offer("20% discount on all items"));
