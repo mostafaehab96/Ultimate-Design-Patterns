@@ -1,33 +1,43 @@
-import { User } from "./User";
 import { Offer } from "./Offer";
 import { Product } from "./Product";
+import { Subscriber } from "./Subscriber";
+import { EventType } from "./EventType";
 
 export class OnlineMarketPlace {
 
-  private users: User[] = [];
+  private subscribers: Map<EventType, Subscriber[]> = new Map();
   private products: Product[] = [];
   private offers: Offer[] = [];
 
-  addUser (user: User) {
-    this.users.push(user);
+  constructor () {
+    this.initSubscribers();
+  }
+
+  initSubscribers () {
+    this.subscribers.set(EventType.NEW_OFFER, new Array<Subscriber>());
+    this.subscribers.set(EventType.NEW_PRODUCT, new Array<Subscriber>());
+    this.subscribers.set(EventType.JOB_FINDER, new Array<Subscriber>());
   }
 
   addProduct (product: Product) {
     this.products.push(product);
-    this.users.forEach((user) => {
-      if (!user.isSubscribedToProduct) {return;}
-
-      user.notifyWithProduct(product);
-    });
+    this.subscribers.get(EventType.NEW_PRODUCT)?.forEach(
+      (subscriber) => subscriber.notify(`product ${product.name} was added`));
   }
 
   addOffer (offer: Offer) {
     this.offers.push(offer);
-    this.users.forEach((user) => {
-      if (!user.isSubscribedToOffer) { return;}
+    this.subscribers.get(EventType.NEW_OFFER)?.forEach(
+      (subscriber) => subscriber.notify(`offer ${offer.message}`));
+  }
 
-      user.notifyWithOffer(offer);
-    });
+  addSubscriber (eventType: EventType, subscriber: Subscriber) {
+    this.subscribers.get(eventType)?.push(subscriber);
+  }
+
+  addJob (name: string) {
+    this.subscribers.get(EventType.JOB_FINDER)?.forEach(
+      (subscriber) => subscriber.notify(name));
   }
 
 }
